@@ -24,7 +24,7 @@ const PAKET = new Set([
   'komuta.html', 'komuta-panel.js', 'komuta.css', 'ortak.js', 'ortak.css',
   'isciler.html', 'ofis.html', 'ofis-sahne.js', 'bitenler.html', 'limitler.html', 'karne.html', 'yol.html',
   'orbit-controls-r128.js', 'kule.css', 'cevre.js', 'ofis-yuru.js', 'cekirdek.js',
-  'isciler.js', 'bitenler.js', 'limitler.js', 'karne-panel.js', 'karne-karar.js', 'yol-panel.js',
+  'isciler.js', 'bitenler.js', 'limitler.js', 'karne-panel.js', 'karne-karar.js', 'karne-guc.js', 'karne-guc.css', 'yol-panel.js',
   'ornek-durum.json',
 ]);
 const VERI_BETIKLERI = new Set(['durum.js', 'karne.js', 'mola.js', 'yol.js']);

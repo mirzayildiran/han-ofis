@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Karne · Kontrol Kulesi · Han</title>
   <link rel="stylesheet" href="kule.css">
+  <link rel="stylesheet" href="karne-guc.css">
   <script src="ortak.js" defer></script>
   <script src="cekirdek.js" defer></script>
   <script src="karne-karar.js" defer></script>
@@ -51,6 +52,17 @@
           </div>
         </section>
 
+        <section id="guc-haritasi" aria-labelledby="guc-baslik">
+          <div class="bolum-ust">
+            <h2 id="guc-baslik">Güç haritası</h2>
+            <span class="etiket mono" id="guc-guncel" hidden></span>
+          </div>
+          <p class="guc-yontem" id="guc-yontem" hidden></p>
+          <div class="guc-icerik" id="guc-icerik">
+            <p class="guc-bos-kutu" id="guc-bos">Araştırma henüz yok</p>
+          </div>
+        </section>
+
         <section class="okuma-notu" aria-labelledby="okuma-baslik">
           <h2 id="okuma-baslik">Nasıl hesaplanıyor?</h2>
           <ul>
@@ -63,5 +75,6 @@
       </main>
     </div>
   </div>
+  <script src="karne-guc.js" defer></script>
 </body>
 </html>

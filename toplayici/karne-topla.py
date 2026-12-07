@@ -287,6 +287,18 @@ def isleri_cikar(kayitlar, dersler, codex_dizini=None, birlesme=""):
     return sorted(isler, key=lambda i: i["tarih"], reverse=True)
 
 
+def guc_haritasi_oku(ders_dosyasi):
+    """dersler.md ile aynı klasördeki guc-haritasi.json'u okur; yoksa ya da bozuksa None döner."""
+    dosya = Path(ders_dosyasi).parent / "guc-haritasi.json"
+    if not dosya.is_file():
+        return None
+    try:
+        veri = json.loads(dosya.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return veri if isinstance(veri, dict) else None
+
+
 def karne_topla(ders_dosyasi, kayit_dosyasi, codex_dizini=None, repo=None):
     kayitlar = sorted(kayitlari_oku(kayit_dosyasi), key=lambda k: k["tarih"], reverse=True)
     yil = next((k["tarih"][:4] for k in kayitlar if re.match(r"^\d{4}-", k["tarih"])),
@@ -344,6 +356,7 @@ def karne_topla(ders_dosyasi, kayit_dosyasi, codex_dizini=None, repo=None):
     isler = isleri_cikar(kayitlar, dersler, codex_dizini, birlesme_metni(repo))
     turler = [dict(id=i, ad=a, aciklama=c) for i, a, c in IS_TURLERI]
     return dict(modeller=sonuc, ozet=ozet, kayitlar=kayitlar, isler=isler, isTurleri=turler,
+                gucHaritasi=guc_haritasi_oku(ders_dosyasi),
                 uretildi=datetime.now().strftime("%Y-%m-%d %H:%M"))
 
 

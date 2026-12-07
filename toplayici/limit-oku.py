@@ -70,13 +70,14 @@ try:
         ).stdout or "[]")
         if kaynak == "oauth" and any("credentials changed" in ((x.get("error") or {}).get("message") or "") for x in cl):
             # Hesap değişince oauth izni düşer, cli eski hesabın önbelleğini verir. Bayat sayı yerine uyarı göster.
+            # cli'ye geç; cli de boşsa uyarı kalır (cli doluysa aşağıda üstüne yazılır).
             r["claude"] = {"hata": "CodexBar'da Claude için Refresh'e basılmalı (hesap değişti)"}
-            cl = []
-            break
+            continue
         cl = [x for x in cl if (x.get("usage") or {}).get("secondary")]
         if cl:
             break
     if cl:
+        r.pop("claude", None)
         eski = json.loads(out or "[]")
         out = json.dumps([x for x in eski if x.get("provider") != "claude"] + cl)
 except Exception:

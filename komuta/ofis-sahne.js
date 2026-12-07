@@ -49,17 +49,17 @@ KPSS.kapi = { x:KPSS.x+KPSS.w/2-1.1, z:KPSS.z+KPSS.d/2, yon:1 };
 
 const VARSAYILAN_ODA = {
   sef:'Şef odası', sonnet:'iOS', ios:'iOS', argon:'Firebase', agyopus:'Firebase', codex:'Sunucu', codex2:'Sunucu',
-  astra:'Sunucu', copilot:'İnceleme (ikinci göz)', glm:'İçerik ve belge', codexm:'iOS', luna:'İçerik ve belge', video:'İçerik ve belge', neon:'Sunucu', hydrogen:'İçerik ve belge'
+  astra:'Sunucu', copilot:'İnceleme (ikinci göz)', glm:'İçerik ve belge', codexm:'iOS', luna:'İçerik ve belge', video:'İçerik ve belge', neon:'Sunucu', hydrogen:'İçerik ve belge', carbon:'İçerik ve belge'
 };
 const MODEL_ADLARI = [
   [/argon/i, 'Argon'], [/copilot/i, 'Copilot'], [/glm/i, 'GLM'], [/luna/i, 'Luna'],
   [/astra/i, 'Astra'], [/sol/i, 'Sol'], [/opus/i, 'Opus'], [/sonnet/i, 'Sonnet'],
-  [/neon/i, 'Neon'], [/hydrogen/i, 'Hydrogen'], [/gemini/i, 'Gemini']
+  [/neon/i, 'Neon'], [/hydrogen/i, 'Hydrogen'], [/carbon/i, 'Carbon'], [/gemini/i, 'Gemini']
 ];
 const kisaModel = model => MODEL_ADLARI.find(([kalip]) => kalip.test(model))?.[1] || model;
-const GOMLEK = { neon:0x4285f4, hydrogen:0x34a853, agyopus:0xd97757, glm:0x14b8a6, codex2:0xc084fc, luna:0xfacc15, astra:0x0ea5e9, video:0xec4899, sef:0xff7a1a, sonnet:0xd97757, ios:0x3b82f6, argon:0x22c55e, codex:0xa855f7, copilot:0x64748b };
-const TEN = { neon:0xe8b48a, hydrogen:0xd9a066, agyopus:0xe8b48a, glm:0xd4a373, codex2:0xe0ac69, luna:0xf1c27d, astra:0xe8b48a, video:0xd9a066, sef:0xf2c9a0, sonnet:0xe8b48a, ios:0xe0ac69, argon:0xc68642, codex:0xf1c27d, copilot:0x8d5524 };
-const SAC = { sef:0x2b1d14, hydrogen:0x1f2937, sonnet:0x6b3e26, ios:0x111827, neon:0xfde68a, glm:0x3f2a1d, codex:0x4b5563, astra:0xb45309, copilot:0x1f2937, codex2:0x92400e, luna:0xfacc15, argon:0x111827, agyopus:0x9a3412, video:0x7f1d1d };
+const GOMLEK = { neon:0x4285f4, hydrogen:0x34a853, carbon:0xea4335, agyopus:0xd97757, glm:0x14b8a6, codex2:0xc084fc, luna:0xfacc15, astra:0x0ea5e9, video:0xec4899, sef:0xff7a1a, sonnet:0xd97757, ios:0x3b82f6, argon:0x22c55e, codex:0xa855f7, copilot:0x64748b };
+const TEN = { neon:0xe8b48a, hydrogen:0xd9a066, carbon:0xc68642, agyopus:0xe8b48a, glm:0xd4a373, codex2:0xe0ac69, luna:0xf1c27d, astra:0xe8b48a, video:0xd9a066, sef:0xf2c9a0, sonnet:0xe8b48a, ios:0xe0ac69, argon:0xc68642, codex:0xf1c27d, copilot:0x8d5524 };
+const SAC = { sef:0x2b1d14, hydrogen:0x1f2937, carbon:0x7c2d12, sonnet:0x6b3e26, ios:0x111827, neon:0xfde68a, glm:0x3f2a1d, codex:0x4b5563, astra:0xb45309, copilot:0x1f2937, codex2:0x92400e, luna:0xfacc15, argon:0x111827, agyopus:0x9a3412, video:0x7f1d1d };
 const MODEL_RENK = { claude:0xd97757, codex:0x10a37f, agy:0x4285f4, glm:0x14b8a6 };
 const EKRAN = { calisiyor:0x4ade80, test:0xfbbf24, bekliyor:0x1e293b, kapali:0x0f172a };
 
@@ -675,7 +675,7 @@ for (const [ad, m] of Object.entries(MEKAN)) {
   const div = document.createElement('div'); div.className='oda'; div.textContent=m.ad + ' · ' + m.alt; document.getElementById('etiketler').appendChild(div); m.div = div;
   odaEtiket.push({ div, p:new THREE.Vector3(m.x, 0, m.z + m.d/2 + 1) });
 }
-const HAVUZ = { codexm:'codex', glm:'glm', sef:'claude', sonnet:'claude', ios:'claude', video:'claude', codex:'codex', codex2:'codex', astra:'codex', luna:'codex', argon:'agy', agyopus:'agy', neon:'agy', hydrogen:'agy' };
+const HAVUZ = { codexm:'codex', glm:'glm', sef:'claude', sonnet:'claude', ios:'claude', video:'claude', codex:'codex', codex2:'codex', astra:'codex', luna:'codex', argon:'agy', agyopus:'agy', neon:'agy', hydrogen:'agy', carbon:'agy' };
 const NEREDE = { shabby:'Shabby\'de waffle yiyor', starbucks:'Starbucks\'ta kahve içiyor', yurt:'Haydarpaşa yurdunda uyuyor' };
 const yer = id => {
   const Y = (window.MOLA||{}).yurt || {};

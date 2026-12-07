@@ -237,7 +237,6 @@
           if (Array.isArray(ofis?.workers)) {
             let neonVar = false;
             ofis.workers = ofis.workers.filter(isci => {
-              if (['carbon'].includes(isci.id)) return false;
               if (isci.id !== 'neon') return true;
               if (neonVar) return false;
               neonVar = true;
@@ -332,7 +331,7 @@
   }
 
   function modelAdi(metin) {
-    const model = duzenle(metin).match(/\b(sol|luna|astra|opus|sonnet|haiku|glm|argon|copilot|hydrogen)\b/)?.[0];
+    const model = duzenle(metin).match(/\b(sol|luna|astra|opus|sonnet|haiku|glm|argon|copilot|hydrogen|neon|carbon)\b/)?.[0];
     if (!model) return metin;
     return model === 'glm' ? 'GLM' : model[0].toUpperCase() + model.slice(1);
   }

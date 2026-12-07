@@ -106,9 +106,10 @@
       const panel = el('article', null, 'kota-satir-panel ' + (minVal < 15 ? 'kritik' : minVal < 50 ? 'darbogaz' : ''));
 
       const kimlik = el('div', null, 'kota-kimlik');
-      const durumEtiket = !Number.isFinite(minVal) ? ['Ölçüm yok', ''] : minVal < 15 ? ['Kritik', 'danger'] : minVal < 50 ? ['Dikkatli kullan', 'warn'] : ['Rahat', 'ok'];
+      const durumEtiket = d.hata ? ['Yetki yenilenmeli', 'warn'] : !Number.isFinite(minVal) ? ['Ölçüm yok', ''] : minVal < 15 ? ['Kritik', 'danger'] : minVal < 50 ? ['Dikkatli kullan', 'warn'] : ['Rahat', 'ok'];
       kimlik.append(el('h2', h.ad), el('span', durumEtiket[0], 'etiket ' + durumEtiket[1]));
       if (h.rol) kimlik.append(el('p', h.rol));
+      if (d.hata) kimlik.append(el('p', d.hata));
 
       const parca = (donem, val, yen) => {
         const kutu = el('div', null, 'yay-kutu');

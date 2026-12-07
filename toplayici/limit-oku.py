@@ -68,6 +68,11 @@ try:
             [CODEXBAR, "usage", "--provider", "claude", "--source", kaynak, "--json-only", "--no-credits"],
             capture_output=True, text=True, timeout=60,
         ).stdout or "[]")
+        if kaynak == "oauth" and any("credentials changed" in ((x.get("error") or {}).get("message") or "") for x in cl):
+            # Hesap değişince oauth izni düşer, cli eski hesabın önbelleğini verir. Bayat sayı yerine uyarı göster.
+            r["claude"] = {"hata": "CodexBar'da Claude için Refresh'e basılmalı (hesap değişti)"}
+            cl = []
+            break
         cl = [x for x in cl if (x.get("usage") or {}).get("secondary")]
         if cl:
             break
@@ -80,7 +85,7 @@ except Exception:
 for p in json.loads(out or "[]"):
     u = p.get("usage") or {}
     pid = (u.get("identity") or {}).get("providerID") or p.get("provider")
-    if pid in ("codex", "claude") and (u.get("primary") or {}).get("usedPercent") is not None:
+    if pid in ("codex", "claude") and (u.get("primary") or {}).get("usedPercent") is not None and "hata" not in r.get(pid, {}):
         r[pid] = {
             "oturum": kalan(u.get("primary")),
             "hafta": kalan(u.get("secondary")),
